@@ -14,7 +14,7 @@ allowed-tools: Glob Grep Read Bash(git status *) Bash(git diff *) Bash(git log *
 - 看清已暂存、未暂存、未跟踪的全部文件
 !`git status`
 - 未暂存变更的具体内容
-!`git diff` 
+!`git diff`
 - 已暂存变更的具体内容
 !`git diff --staged`
 - 学习项目 commit 风格
@@ -23,16 +23,27 @@ allowed-tools: Glob Grep Read Bash(git status *) Bash(git diff *) Bash(git log *
 !`git branch --show-current`
 
 
-## 第 2 步：执行 commit
+## 第2步：询问用户是否CR
+
+如果用户需要CR，则使用 **open-code-review skill review 代码**
+
+## 第 3 步：执行 commit
+
 1. 读取 [git commit 规范](references/commit_rules.md)
 2. 生成commit message
-3. 提交
+3. 提交，首次提交时如果还没有创建MR，则在推送时创建MR，例如使用如下命令
+```
+git push -u origin HEAD \
+  -o merge_request.create \
+  -o merge_request.target=main \
+  -o "merge_request.title=新增某个功能"
+```
 
-## 第 3 步：验证并推送
+## 第 4 步：验证并推送
 
 - `git status` —— 确认工作树已干净（或仅剩未纳入计划的内容）
 - `git push`，无上游则 `git push --set-upstream origin <branch>` 
-## 第 4 步： 输出内容
+## 第 5 步： 输出内容
 1. 读取[输出内容模板](assets/output.md)
 2. 按照模板输出内容展示给用户
 
