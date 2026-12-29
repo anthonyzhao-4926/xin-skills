@@ -43,9 +43,10 @@ git push -u origin HEAD \
 
 - `git status` —— 确认工作树已干净（或仅剩未纳入计划的内容）
 - `git push`，无上游则 `git push --set-upstream origin <branch>` 
-## 第 5 步： 输出内容
+## 第 5 步：输出内容
 1. 读取[输出内容模板](assets/output.md)
-2. 按照模板输出内容展示给用户
+2. 按模板用 Markdown 输出，禁止把最终结果包进代码块
+3. MR 必须写成 `[查看 MR](url)`，保证可点击跳转
 
 
 # 沟通风格
