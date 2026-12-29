@@ -5,5 +5,5 @@
 ```
 {commit_message}
     - {subject}
-    - {git_url}
+    - {MR超链接}
 ```
